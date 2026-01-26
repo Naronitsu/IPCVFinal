@@ -20,10 +20,6 @@ def ensure_clean_dir(p: Path) -> None:
 
 
 def merge_dataset(src: Path, dst: Path) -> None:
-    """
-    Merge YOLO dataset by copying images/labels.
-    To avoid filename collisions (img_000000...), we prefix with the src folder name.
-    """
     for split in ("train", "val"):
         src_img = src / "images" / split
         src_lbl = src / "labels" / split
@@ -50,7 +46,6 @@ def merge_dataset(src: Path, dst: Path) -> None:
             if lbl_path.exists():
                 shutil.copy2(lbl_path, new_lbl)
             else:
-                # Shouldn't happen, but keep dataset valid
                 new_lbl.write_text("", encoding="utf-8")
 
 
@@ -170,12 +165,10 @@ def main() -> None:
     train_count = len(list((final / "images" / "train").iterdir()))
     val_count = len(list((final / "images" / "val").iterdir()))
 
-    print("\n✅ Final merged dataset ready:", final.resolve(), flush=True)
+    print("\nFinal merged dataset ready:", final.resolve(), flush=True)
     print("Train images:", train_count, flush=True)
     print("Val images:", val_count, flush=True)
     print("data.yaml:", (final / "data.yaml").resolve(), flush=True)
-    print("\nNext step (example training):", flush=True)
-    print("  yolo detect train data=dataset/data.yaml model=yolov8n.pt imgsz=960 epochs=50 batch=8", flush=True)
 
 
 if __name__ == "__main__":

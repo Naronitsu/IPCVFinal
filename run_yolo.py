@@ -12,7 +12,7 @@ def main() -> None:
     ap.add_argument("--imgsz", type=int, default=960)
     ap.add_argument("--conf", type=float, default=0.40)
     ap.add_argument("--iou", type=float, default=0.50)
-    ap.add_argument("--device", type=str, default="0")  # use 'cpu' if needed
+    ap.add_argument("--device", type=str, default="0")  
     ap.add_argument("--name", type=str, default="predict_chatbots")
     args = ap.parse_args()
 

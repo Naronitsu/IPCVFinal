@@ -12,8 +12,8 @@ def main():
     model.train(
         data=str(data_yaml),
         imgsz=960,         
-        epochs=100,         # upper bound; early stop will cut it
-        patience=20,        # <-- early stopping patience (epochs without improvement)
+        epochs=100,        
+        patience=20,      
         batch=8,            
         device=0,           
         workers=4,
